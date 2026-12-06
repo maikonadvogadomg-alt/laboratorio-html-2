@@ -1,0 +1,47 @@
+[hidden]{display:none!important}
+:root{--bg:#14171c;--bg2:#1d2128;--bg3:#262b33;--tx:#e7eaee;--mut:#9aa4b1;--bd:#353b45;--az:#2563eb;--vm:#ef4444;--vd:#22c55e;--am:#f59e0b}
+@media (prefers-color-scheme:light){:root{--bg:#f3f4f6;--bg2:#fff;--bg3:#e9ecf0;--tx:#16191d;--mut:#5b6573;--bd:#d3d8df;--vd:#15803d;--vm:#dc2626;--am:#b45309}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{display:flex;flex-direction:column;height:100%;padding-top:env(safe-area-inset-top)}
+#topo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;background:var(--bg2);border-bottom:1px solid var(--bd)}
+.marca{font-size:16px;white-space:nowrap}.marca small{color:var(--mut);font-weight:400;font-size:12px}
+.proj{flex:1;min-width:80px;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acoes{display:flex;gap:6px;flex-wrap:wrap}
+.bt{min-height:40px;padding:6px 11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg2);cursor:pointer;white-space:nowrap}
+.bt:disabled{opacity:.45;cursor:default}.bt.f{background:var(--az);border-color:var(--az);color:#fff}.bt.vm{border-color:var(--vm);color:var(--vm)}
+.bt.grande{min-height:54px;font-size:17px;padding:10px 18px}.bt.pq{min-height:34px;padding:4px 9px;font-size:13px}
+#abas{display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:var(--bg2);border-bottom:1px solid var(--bd);scrollbar-width:none}
+#abas button{flex-shrink:0;min-height:38px;padding:6px 12px;border-radius:20px;border:1px solid var(--bd);background:transparent;cursor:pointer}
+#abas button.on{background:var(--az);border-color:var(--az);color:#fff}
+#corpo{flex:1;position:relative;min-height:0}
+#corpo>section{position:absolute;inset:0}
+.rola{overflow:auto;padding:10px 12px 40px}
+.coluna{display:flex;flex-direction:column}
+iframe{border:0;width:100%;height:100%;display:block;background:#fff}
+.coluna iframe{flex:1;height:auto}
+.barra{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px;background:var(--bg2);border-bottom:1px solid var(--bd)}
+.cx{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:10px 0}
+.centro{text-align:center;max-width:520px;margin:40px auto}
+#vazio{display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto}
+.mut{color:var(--mut)}.pq{font-size:13px}
+h2{margin:6px 0 8px;font-size:19px}h3{margin:0 0 6px;font-size:16px}
+.ok{color:var(--vd)}.ruim{color:var(--vm)}.meio{color:var(--am)}
+.lista{list-style:none;margin:6px 0;padding:0}.lista li{padding:7px 0;border-bottom:1px solid var(--bd);overflow-wrap:anywhere}
+.linha{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--bd)}
+.linha .nome{flex:1;min-width:140px;overflow-wrap:anywhere}
+.erros{background:#7f1d1d;color:#fff;padding:8px 10px;font-size:13px;white-space:pre-wrap;max-height:30vh;overflow:auto}
+textarea.cod{width:100%;min-height:50vh;font:13px/1.45 ui-monospace,monospace;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px}
+input.campo,select.campo{width:100%;padding:9px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);font-size:16px;margin:4px 0 8px}
+.aviso{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));max-width:92vw;background:#111827;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.35);z-index:50;font-size:14px}
+.aviso.ok{background:#14532d}.aviso.erro{background:#7f1d1d}
+mark{background:#f59e0b;color:#000;border-radius:3px}code{overflow-wrap:anywhere;font-size:12px}
+/* celular deitado: barras de cima mais baixas, para sobrar tela para o app */
+@media (orientation:landscape) and (max-height:520px){
+ .marca,.proj{display:none}
+ #topo{padding:3px 6px}#abas{padding:3px 6px}
+ .bt{min-height:34px;padding:3px 9px}#abas button{min-height:32px;padding:3px 10px}
+ #topo{flex-wrap:nowrap}#topo .acoes{flex-wrap:nowrap}
+ #app{flex-direction:column}
+}

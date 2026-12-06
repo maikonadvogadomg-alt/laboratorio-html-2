@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style id="tela-firme">html,body{max-width:100%;overflow-x:hidden;touch-action:pan-x pan-y}html,body,*{overscroll-behavior:none}</style>
+<meta name="theme-color" content="#14171c">
+<title>🧪 Laboratório HTML</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header id="topo">
+    <b class="marca">🧪 Laboratório HTML <small id="versao">05/12-D</small></b>
+    <span id="proj" class="proj"></span>
+    <div class="acoes">
+      <button class="bt" id="b-voltar" hidden title="Desfazer o último 🔧 Consertar / ✂️ Dividir">↩ Desfazer</button>
+      <button class="bt" id="b-abrir" title="Abrir um HTML ou um ZIP">📥 Abrir</button>
+      <button class="bt" id="b-zip" title="Baixar o projeto em ZIP (sem o .env)" disabled>⬇ ZIP</button>
+      <button class="bt" id="b-mandar" title="Mandar o ZIP (WhatsApp, Drive…)" disabled>📤</button>
+      <button class="bt" id="b-fechar" title="Fechar o projeto e limpar do aparelho" disabled>🗑</button>
+    </div>
+    <input type="file" id="f-abrir" accept=".html,.htm,.zip,.css,.js,.json,.png,.jpg,.svg,text/html,application/zip" multiple hidden>
+  </header>
+  <nav id="abas">
+    <button data-aba="ver" class="on">🎯 Ver e mudar</button>
+    <button data-aba="consertar">🔧 Consertar</button>
+    <button data-aba="react" hidden>⚛️ React</button>
+    <button data-aba="procurar">🔎 Procurar e trocar</button>
+    <button data-aba="dividir">✂️ Dividir</button>
+    <button data-aba="arquivos">📁 Arquivos</button>
+    <button data-aba="ia">⚙️ IA</button>
+  </nav>
+  <main id="corpo">
+    <section id="vazio">
+      <div class="cx centro">
+        <div style="font-size:46px">🧪</div>
+        <h2>Jogue aqui o seu projeto</h2>
+        <p class="mut">Um <b>HTML</b>, vários arquivos ou um <b>ZIP</b> (do Replit, do GitHub, dos seus apps). Ele abre, <b>conserta sozinho</b> o que dá, e você <b>toca em cima</b> do que quer mudar.</p>
+        <button class="bt f grande" id="b-abrir2">📥 Abrir um HTML ou ZIP</button>
+        <p class="mut pq">Nada sai do seu aparelho. Só o projeto aberto fica guardado aqui (🗑 apaga).</p>
+      </div>
+    </section>
+    <section data-p="ver" hidden><iframe id="lv" title="Ver e mudar"></iframe></section>
+    <section data-p="consertar" hidden class="rola"></section>
+    <section data-p="react" hidden class="coluna">
+      <div class="barra"><button class="bt f" id="r-rodar">▶ Rodar o React</button><button class="bt" id="r-ia" hidden>🤖 Explicar o erro</button><span id="r-msg" class="mut"></span></div>
+      <div id="r-erros" class="erros" hidden></div>
+      <iframe id="r-ver" title="React" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"></iframe>
+    </section>
+    <section data-p="procurar" hidden class="rola"></section>
+    <section data-p="dividir" hidden class="rola"></section>
+    <section data-p="arquivos" hidden class="rola"></section>
+    <section data-p="ia" hidden class="rola"></section>
+  </main>
+  <div id="aviso" class="aviso" hidden></div>
+</div>
+<script src="js/lib/jszip.min.js"></script>
+<script src="js/01-base.js"></script>
+<script src="js/02-abrir.js"></script>
+<script src="js/03-consertar.js"></script>
+<script src="js/04-dividir.js"></script>
+<script src="js/05-react.js"></script>
+<script src="js/06-ia.js"></script>
+<script src="js/07-procurar.js"></script>
+<script src="js/99-app.js"></script>
+</body>
+</html>
